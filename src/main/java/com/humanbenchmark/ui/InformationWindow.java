@@ -35,25 +35,6 @@ public final class InformationWindow {
         return frame;
     }
 
-    public static JFrame credits(MainWindow mainWindow) {
-        JFrame frame = contentFrame("Credits", mainWindow);
-        JPanel card = UiFactory.card(18);
-        card.setLayout(new BorderLayout(0, 14));
-
-        JLabel title = UiFactory.heading("Credits");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 22f));
-
-        JTextArea credits = UiFactory.readOnlyTextArea(
-                "Original developers\n" +
-                "Afsal Baaqir A\nAfreeth S\nSanjay Karthick\n\n" +
-                "Refactored and modernized as a Java 21 Maven application.");
-
-        card.add(title, BorderLayout.NORTH);
-        card.add(credits, BorderLayout.CENTER);
-        frame.add(card, BorderLayout.CENTER);
-        return frame;
-    }
-
     private static JFrame contentFrame(String title, MainWindow mainWindow) {
         JFrame frame = new JFrame(title);
         ModernTheme.configureFrame(frame, title);

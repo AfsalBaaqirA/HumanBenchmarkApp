@@ -65,21 +65,15 @@ public final class MainWindow {
         JPanel footer = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 10, 8));
         footer.setBackground(ModernTheme.BACKGROUND);
         JButton instructions = UiFactory.secondaryButton("Instructions");
-        JButton credits = UiFactory.secondaryButton("Credits");
         JButton exit = UiFactory.secondaryButton("Exit");
 
         instructions.addActionListener(event -> {
             frame.setVisible(false);
             InformationWindow.instructions(this).setVisible(true);
         });
-        credits.addActionListener(event -> {
-            frame.setVisible(false);
-            InformationWindow.credits(this).setVisible(true);
-        });
         exit.addActionListener(event -> System.exit(0));
 
         footer.add(instructions);
-        footer.add(credits);
         footer.add(exit);
 
         frame.add(hero, BorderLayout.NORTH);
