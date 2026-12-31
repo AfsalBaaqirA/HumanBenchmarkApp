@@ -35,9 +35,32 @@ public final class UiFactory {
         button.setForeground(foreground);
         button.setFocusPainted(false);
         button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setBorderPainted(true);
         button.setBorder(BorderFactory.createEmptyBorder(12, 18, 12, 18));
         button.setFont(button.getFont().deriveFont(Font.BOLD, 14f));
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+
+        final Color normalBackground = background;
+        final Color normalForeground = foreground;
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent event) {
+                if (normalBackground.equals(ModernTheme.PRIMARY)) {
+                    button.setBackground(ModernTheme.PRIMARY_DARK);
+                    button.setForeground(Color.WHITE);
+                } else {
+                    button.setBackground(new Color(241, 245, 249));
+                    button.setForeground(ModernTheme.INK);
+                }
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent event) {
+                button.setBackground(normalBackground);
+                button.setForeground(normalForeground);
+            }
+        });
     }
 
     public static JLabel heading(String text) {

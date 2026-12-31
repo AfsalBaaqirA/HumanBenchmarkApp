@@ -176,9 +176,12 @@ public final class MemoryGameWindow implements MainWindow.GameWindow {
     private JButton createCard(int index) {
         JButton card = new JButton();
         card.setOpaque(true);
+        card.setContentAreaFilled(true);
         card.setFocusPainted(false);
+        card.setForeground(Color.WHITE);
+        card.setBackground(ModernTheme.PRIMARY);
         card.setFont(card.getFont().deriveFont(Font.BOLD, 13f));
-        card.setBorder(javax.swing.BorderFactory.createLineBorder(ModernTheme.BORDER, 1, true));
+        card.setBorder(javax.swing.BorderFactory.createLineBorder(ModernTheme.PRIMARY_DARK, 2, true));
 
         card.addActionListener(event -> {
             if (hidingInProgress || card.isEnabled() == false) {
@@ -221,6 +224,10 @@ public final class MemoryGameWindow implements MainWindow.GameWindow {
             cards.get(index).setEnabled(false);
             cards.get(firstIndex).setText("");
             cards.get(index).setText("");
+            cards.get(firstIndex).setBackground(new Color(220, 252, 231));
+            cards.get(index).setBackground(new Color(220, 252, 231));
+            cards.get(firstIndex).setForeground(ModernTheme.INK);
+            cards.get(index).setForeground(ModernTheme.INK);
             firstCardIndex = null;
             checkWin();
         } else {
@@ -230,8 +237,10 @@ public final class MemoryGameWindow implements MainWindow.GameWindow {
             Timer mismatchTimer = new Timer(650, event -> {
                 cards.get(firstIndex).setText("");
                 cards.get(firstIndex).setBackground(ModernTheme.PRIMARY);
+                cards.get(firstIndex).setForeground(Color.WHITE);
                 cards.get(index).setText("");
                 cards.get(index).setBackground(ModernTheme.PRIMARY);
+                cards.get(index).setForeground(Color.WHITE);
                 firstCardIndex = null;
                 hidingInProgress = false;
             });
