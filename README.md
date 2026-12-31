@@ -70,6 +70,3 @@ mvn test
 
 The project uses Maven as the build and dependency system. No external runtime libraries are required.
 
-## Original Games
-
-This project was originally maintained as a small Swing application in a monolithic Java file. It has been refactored into Java 21 packages with modern menus, cards, controls, result dialogs, and testable result models.
